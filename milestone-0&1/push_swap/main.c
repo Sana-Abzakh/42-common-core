@@ -1,42 +1,72 @@
 #include "push_swap.h"
+#include <stdio.h>
 
-// is_flag function
-
-static int	is_valid(const char *s)
+int main(int ac, char **av)
 {
-	int	i;
-
-	i = 0;
-	if (s[i] == '-' || s[i] == '+')
-		i++;
-	if (s[i] == '\0')
-		return (0);
-	while (s[i])
-	{
-		if (!ft_isdigit(s[i]))
-			return (0);
-		i++;
-	}
-	return (1);
+	char **arg
 }
 
-//static int	parse_int(const char *s, int *out)
+// static int	is_duplicate(char **argv)
+// {
+// 	int	i;
+// 	int	j;
 
-int	main(int argc, char **argv)
-{
-	int	i;
+// 	i = 1;
+// 	while (argv[i])
+// 	{
+// 		j = i + 1;
+// 		while (argv[j])
+// 		{
+// 			if (ft_strcmp(argv[i], argv[j]) == 0)
+// 				return (1);
+// 			j++;
+// 		}
+// 		i++;
+// 	}
+// 	return (0);
+// }
 
-	i = 1;
-	if (argc == 1)
-		printf("no command lines arguments passed \n");
-	while (i < argc)
-	{
-		if (!is_valid(argv[i]))
-		{
-			printf("error\n");
-			return(0);
-		}
-		i++;
-	}
-	return (0);
-}
+// int is_correct(char **argv)
+// {
+// 	int i;
+
+// 	i = 1;
+// 	while(argv[i])
+// 	{
+// 		if(!parse_int(argv[i]))
+// 			return(0);
+// 		i++;
+// 	}
+// 	if(is_duplicate(argv))
+// 		return(0);
+// 	return(1);
+// }
+
+// int	main(int argc, char **argv)
+// {
+// 	if (argc < 2)
+// 		printf("no command line was passed\n");
+// 	if (is_duplicate(argv))
+// 		printf("duplicate found\n");
+// 	else
+// 		printf("no duplicates\n");
+// 	return (0);
+// }
+
+// int	main(int argc, char **argv)
+// {
+// 	int i;
+// 	int value;
+
+// 	i = 1;
+// 	if (argc < 2)
+// 		printf("no command line was passed\n");
+// 	while (i < argc)
+// 	{
+// 		if (parse_int(argv[i], &value))
+// 			printf("Parsed integer: %d\n", value);
+// 		else
+// 			printf("Invalid integer: %s\n", argv[i]);
+// 		i++;
+// 	}
+// }

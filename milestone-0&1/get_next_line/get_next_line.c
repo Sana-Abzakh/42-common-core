@@ -6,7 +6,7 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 21:16:45 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/11/15 21:35:48 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/11/16 16:51:31 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,7 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
-int	main(void)
+/*int	main(void)
 {
 	int fd;
 	char *line;
@@ -134,4 +134,4 @@ int	main(void)
 	}
 	close(fd);
 	return (0);
-}
+}*/

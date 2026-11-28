@@ -1,31 +1,27 @@
 #include "push_swap.h"
 
-double	disorder(char *a)
+double	disorder(t_stack *a)
 {
-	size_t	mis;
-	size_t	pairs;
-	size_t	size_a;
-	size_t	i;
-	size_t	j;
+	t_stack *node;
+	size_t mis;
+	size_t pairs;
+	size_t ssize;
 
-	mis = 0;
-	pairs = 0;
-	size_a = ft_strlen(a);
-	if (size_a < 2)
+	ssize = stack_size(a);
+	if (ssize < 2)
 		return (0.0);
-	i = 0;
-	while (i < (size_a - 1))
+	mis = 0;
+	pairs = ssize * (ssize - 1) / 2;
+	while (a != NULL)
 	{
-		j = i + 1;
-		while (j < size_a)
+		node = a->next;
+		while (node != NULL)
 		{
-			pairs++;
-			if (a[i] > a[j])
-				mis += 1;
-			j++;
+			if (a->value > node->value)
+				mis++;
+			node = node->next;
 		}
-		i++;
-		j++;
+		a = a->next;
 	}
-	return ((double)mis / pairs);
+	return ((double)mis / (double)pairs);
 }

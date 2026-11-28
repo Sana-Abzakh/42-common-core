@@ -1,30 +1,34 @@
-NAME		= push_swap
+NAME		= push_swap.a
 
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
+AR			= ar rcs
+RM			= rm -f
+
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
-SRCS		= main.c utils.c
+SRCS		= main.c utils.c parse.c create_stack.c stack.c
 OBJS		= $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+	cp $(LIBFT) $(NAME)
+	$(AR) $(NAME) $(OBJS)
 
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
 %.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -I $(LIBFT_DIR) -c $< -o $@
+	$(CC) $(CFLAGS) -I. -I$(LIBFT_DIR) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	$(RM) $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
-	rm -f $(NAME)
+	$(RM) $(NAME)
 	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
